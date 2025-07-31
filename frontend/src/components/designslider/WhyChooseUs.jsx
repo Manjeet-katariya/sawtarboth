@@ -33,7 +33,7 @@ const whyItems = [
 const WhyChooseUs = () => {
   return (
     <div className="bg-[#f8f7fc] py-14 overflow-hidden">
-      <h2 className="text-4xl font-bold text-center mb-10 text-gray-800">
+      <h2 className="text-center text-4xl uppercase mb-4 tracking-wide pb-10 text-gray-800">
         Why Choose Us
       </h2>
       <div className="relative  max-w-7xl mx-auto overflow-hidden">

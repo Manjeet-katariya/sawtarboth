@@ -61,7 +61,7 @@ const SecureOptionsSection = () => {
     <div className="w-full">
       {/* Hero Section */}
       <div
-        className="relative w-full max-w-7xl mx-auto h-[400px] bg-cover bg-center flex items-center justify-center text-white"
+        className="relative w-full max-w-9xl mx-auto h-[400px] bg-cover bg-center flex items-center justify-center text-white"
         style={{
           backgroundImage: `url(${banner})`,
         }}

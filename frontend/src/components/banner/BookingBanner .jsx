@@ -1,99 +1,204 @@
-import React from "react";
-import {
-  TextField,
-  Button,
-  Select,
-  MenuItem,
-  InputLabel,
-  FormControl,
-} from "@mui/material";
-import "./BookingBanner.css";
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { Dialog } from "@headlessui/react";
+import { X } from "lucide-react";
 
-const BookingBanner = () => {
+const platformOptions = {
+  "User Consultation": [
+    { icon: "https://img.icons8.com/color/48/whatsapp.png", label: "WhatsApp" },
+    { icon: "https://img.icons8.com/color/48/google-meet.png", label: "Google Meet" },
+  ],
+  "Customer Support": [
+    { icon: "https://img.icons8.com/color/48/zoom.png", label: "Zoom Video" },
+    { icon: "https://img.icons8.com/color/48/whatsapp.png", label: "WhatsApp" },
+  ],
+  "B2B Business": [
+    { icon: "https://img.icons8.com/color/48/zoom.png", label: "Zoom Video" },
+    { icon: "https://img.icons8.com/fluency/48/planner.png", label: "Schedule" },
+  ],
+  "B2C Product Help": [
+    { icon: "https://img.icons8.com/color/48/google-meet.png", label: "Google Meet" },
+    { icon: "https://img.icons8.com/color/48/whatsapp.png", label: "WhatsApp" },
+  ],
+  "Interior Design": [
+    { icon: "https://img.icons8.com/fluency/48/design.png", label: "Design Chat" },
+    { icon: "https://img.icons8.com/color/48/google-meet.png", label: "Google Meet" },
+  ],
+};
+
+const ConsultationSection = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [serviceType, setServiceType] = useState("User Consultation");
+
   return (
-    <div className="bg-gray-200 p-8">
-    <div className="relative font-[Montserrat] w-full  max-w-6xl mx-auto overflow-hidden  ">  
-      {/* Top Section - Text */}
-      <div className="p-8 pb-8 pt-8 md:p-12 bg-white">
-        <h2 className="text-[#D26C44] text-xl font-semibold mb-1 uppercase">
-          Consultation Booking
-        </h2>
-        <h1 className="text-gray-900 text-3xl md:text-4xl font-extrabold mb-4">
-          Book Your Live Consultation Today
-        </h1>
-        <p  className="text-gray-600 text-sm md:text-base max-w-2xl leading-relaxed mb-6">
-          Connect instantly with top interior designers through live video calls using Google Meet or Zoom — directly accessible from our web app. Ideal for users, customers, B2B, and B2C clients.
+    <section className="px-4 py-25 bg-gradient-to-b from-white to-orange-50 text-gray-800">
+      <div className="text-center mb-8 max-w-3xl mx-auto">
+        <h2 className="text-center text-4xl uppercase mb-4 tracking-wide pb-10 text-gray-800">Consultation Services</h2>
+        <p className="text-base text-gray-600 max-w-xl mx-auto">
+          Explore our expert consultation services for users, customers, businesses (B2B/B2C).
+          Get professional guidance tailored to your needs, including live interior design support.
         </p>
-        <div className="flex gap-4 flex-wrap">
-          <Button variant="contained" size="small" sx={{ backgroundColor: '#D26C44' }}>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        {/* Book a Consultation Card */}
+        <motion.div
+          whileHover={{ scale: 1.03 }}
+          className="bg-white shadow-lg rounded-xl p-4 transition-all border border-orange-200 flex flex-col h-full"
+        >
+          <div className="flex flex-col items-center text-center mb-4">
+            <img
+              src="https://img.icons8.com/fluency/96/consultation.png"
+              alt="Consultation"
+              className="w-16 h-16 object-contain mb-3"
+            />
+            <h3 className="text-xl font-semibold mb-2 text-[#BA5933]">Book a Consultation</h3>
+            <p className="text-sm text-gray-600 mb-4">Schedule a one-on-one session for users, customers, B2B or B2C support.</p>
+          </div>
+          <button
+            onClick={() => {
+              setServiceType("User Consultation");
+              setIsOpen(true);
+            }}
+            className="mt-auto bg-[#D26C44] hover:bg-[#ba5933] text-white px-4 py-2 rounded-full font-medium text-sm shadow mx-auto"
+          >
             Book Now
-          </Button>
-          <Button variant="outlined" size="small" sx={{ borderColor: '#D26C44', color: '#D26C44' }}>
-            Learn More
-          </Button>
+          </button>
+        </motion.div>
+
+        {/* Live Interior Design Card */}
+        <motion.div
+          whileHover={{ scale: 1.03 }}
+          className="bg-white shadow-lg rounded-xl p-4 transition-all border border-orange-200 flex flex-col h-full"
+        >
+          <div className="flex flex-col items-center text-center mb-4">
+            <img
+              src="https://img.icons8.com/fluency/96/interior.png"
+              alt="Interior Design"
+              className="w-16 h-16 object-contain mb-3"
+            />
+            <h3 className="text-xl font-semibold mb-2 text-[#BA5933]">Live Interior Design</h3>
+            <p className="text-sm text-gray-600 mb-4">Connect with an expert interior designer in real-time and transform your space.</p>
+          </div>
+          <button
+            onClick={() => {
+              setServiceType("Interior Design");
+              setIsOpen(true);
+            }}
+            className="mt-auto bg-[#D26C44] hover:bg-[#ba5933] text-white px-4 py-2 rounded-full font-medium text-sm shadow mx-auto"
+          >
+            Start Live Consultation
+          </button>
+        </motion.div>
+
+        {/* B2B & B2C Product Help Card */}
+        <motion.div
+          whileHover={{ scale: 1.03 }}
+          className="bg-white shadow-lg rounded-xl p-4 transition-all border border-orange-200 flex flex-col h-full"
+        >
+          <div className="flex flex-col items-center text-center mb-4">
+            <img
+              src="https://img.icons8.com/color/96/technical-support.png"
+              alt="Product Help"
+              className="w-16 h-16 object-contain mb-3"
+            />
+            <h3 className="text-xl font-semibold mb-2 text-[#BA5933]">B2B & B2C Product Help</h3>
+            <p className="text-sm text-gray-600 mb-4">Get real-time product support and service for your business or consumer needs.</p>
+          </div>
+          <button
+            onClick={() => {
+              setServiceType("B2C Product Help");
+              setIsOpen(true);
+            }}
+            className="mt-auto bg-[#D26C44] hover:bg-[#ba5933] text-white px-4 py-2 rounded-full font-medium text-sm shadow mx-auto"
+          >
+            Get Help Now
+          </button>
+        </motion.div>
+      </div>
+
+      {/* Modal */}
+      <Dialog open={isOpen} onClose={() => setIsOpen(false)} className="relative z-50">
+        <div className="fixed inset-0 bg-black/40" aria-hidden="true" />
+        <div className="fixed inset-0 flex items-center justify-center p-4">
+          <Dialog.Panel className="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 relative">
+            <button
+              onClick={() => setIsOpen(false)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <Dialog.Title className="text-xl font-bold mb-4 text-[#BA5933]">
+              Book Your Consultation
+            </Dialog.Title>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                alert("Booking submitted!");
+                setIsOpen(false);
+              }}
+              className="space-y-4"
+            >
+              <div>
+                <label className="block text-sm font-medium text-gray-700">Full Name</label>
+                <input
+                  type="text"
+                  required
+                  className="w-full mt-1 px-4 py-2 border rounded-lg focus:ring-orange-400 focus:outline-none"
+                  placeholder="John Doe"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700">Email</label>
+                <input
+                  type="email"
+                  required
+                  className="w-full mt-1 px-4 py-2 border rounded-lg focus:ring-orange-400 focus:outline-none"
+                  placeholder="you@example.com"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700">Service Type</label>
+                <select
+                  value={serviceType}
+                  onChange={(e) => setServiceType(e.target.value)}
+                  className="w-full mt-1 px-4 py-2 border rounded-lg focus:ring-orange-400 focus:outline-none"
+                >
+                  {Object.keys(platformOptions).map((service) => (
+                    <option key={service}>{service}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Available Platforms</label>
+                <div className="flex gap-3 flex-wrap">
+                  {platformOptions[serviceType].map(({ icon, label }, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      className="flex flex-col items-center justify-center border rounded-lg p-2 w-20 h-20 shadow-sm hover:shadow-md transition-all"
+                      title={label}
+                    >
+                      <img src={icon} alt={label} className="w-8 h-8 mb-1" />
+                      <span className="text-xs">{label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full bg-[#D26C44] hover:bg-[#ba5933] text-white font-semibold py-2 rounded-lg transition-colors"
+              >
+                Submit Booking
+              </button>
+            </form>
+          </Dialog.Panel>
         </div>
-      </div>
-
-      {/* Bottom Section - Icons */}
-      <div className=" py-6 pb-40 ps-4 flex flex-wrap  gap-8 relative z-0">
-        {[
-          { icon: "https://img.icons8.com/color/48/google-meet.png", label: "Google Meet" },
-          { icon: "https://img.icons8.com/color/48/zoom.png", label: "Zoom Video" },
-          { icon: "https://img.icons8.com/fluency/48/design.png", label: "Design Chat" },
-          { icon: "https://img.icons8.com/fluency/48/planner.png", label: "Schedule" },
-        ].map((item, i) => (
-          <div key={i} className="flex flex-col items-center text-xs text-gray-700 w-24">
-            <img src={item.icon} alt={`icon-${i}`} className="mb-2 w-12 h-12" />
-            <span className="text-center">{item.label}</span>
-          </div>
-        ))}
-      </div>
-
-      {/* Floating Form - Right Positioned */}
-      <div className="absolute right-6 top-70 transform -translate-y-1/2 bg-gradient-to-tr from-[#D26C44] via-[#e2895f] to-[#D26C44] w-full max-w-md p-8 md:p-10 rounded-lg shadow-lg text-white z-10">
-        <h2 className="text-2xl font-bold mb-6">Schedule a Free Consultation</h2>
-        <form className="flex flex-col gap-4">
-          <div className="flex gap-4">
-            <TextField
-              fullWidth
-              label="First Name"
-              variant="filled"
-              size="small"
-              sx={{ bgcolor: "#fff", borderRadius: 1 }}
-            />
-            <TextField
-              fullWidth
-              label="Last Name"
-              variant="filled"
-              size="small"
-              sx={{ bgcolor: "#fff", borderRadius: 1 }}
-            />
-          </div>
-          <TextField
-            label="Contact Email or Phone"
-            variant="filled"
-            size="small"
-            fullWidth
-            sx={{ bgcolor: "#fff", borderRadius: 1 }}
-          />
-          <TextField
-            label="Your Message"
-            variant="filled"
-            size="small"
-            multiline
-            rows={3}
-            fullWidth
-            sx={{ bgcolor: "#fff", borderRadius: 1 }}
-          />
-        
-          <Button variant="contained" fullWidth sx={{ backgroundColor: '#fff', color: '#D26C44', mt: 2 }}>
-            Confirm Booking
-          </Button>
-        </form>
-      </div>
-    </div>
-    </div>
+      </Dialog>
+    </section>
   );
 };
 
-export default BookingBanner;
+export default ConsultationSection;

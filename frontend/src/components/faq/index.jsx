@@ -17,14 +17,14 @@ const FaqPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div className=" bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-10">
           <h2 className="text-3xl font-semibold text-gray-800">Frequently Asked Questions</h2>
           <p className="text-gray-500 mt-2">Find answers to common questions about our services</p>
         </div>
 
-        <div className="divide-y divide-gray-200 border border-gray-200 rounded-lg">
+        <div className="divide-y divide-gray-200 border border-gray-200 rounded-lg ">
           {faqs.map((faq, index) => (
             <div key={index}>
               <h2>

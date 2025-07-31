@@ -1,146 +1,89 @@
-import React, { useState } from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper/modules";
-import { motion } from "framer-motion";
-import "swiper/css";
-import testimonialvideo from '../../../assets/video/testimonialvideo.mp4'; // Your local video file
+import React from 'react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Pagination, Navigation } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/pagination';
+import 'swiper/css/navigation';
 
+// Dummy data
 const testimonials = [
   {
-    img: "https://randomuser.me/api/portraits/men/32.jpg",
-    name: "S. Anandan",
-    role: "Homeowner, Tamil Nadu",
-    desc: "A freelance designer brought our dream home to life. Everything was well-communicated and on time, from 3D visualization to final delivery.",
-    videoUrl: testimonialvideo,
+    quote: "Lorem ipsum dolor sit amet consectetur. Consequat auctor consectetur nunc vitae dolor blandit. Et mi sem malesuada enim neque lorem.",
+    name: "Stacey Prosacco",
+    title: "Legacy Tactical Representative",
+    image: "https://randomuser.me/api/portraits/women/65.jpg",
   },
   {
-    img: "https://randomuser.me/api/portraits/men/45.jpg",
-    name: "R. Kumar",
-    role: "Tenant, Bangalore",
-    desc: "I was able to hire an interior expert and also purchase high-quality furnishings from one place. Everything was smooth and professional.",
-    videoUrl: testimonialvideo,
+    quote: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    name: "Alex Johnson",
+    title: "Marketing Manager",
+    image: "https://randomuser.me/api/portraits/men/32.jpg",
   },
   {
-    img: "https://randomuser.me/api/portraits/women/44.jpg",
-    name: "Priya Sharma",
-    role: "Buyer, Delhi",
-    desc: "Loved the seamless experience of browsing designer products, getting estimates, and hiring a freelancer directly through the platform.",
-    videoUrl: testimonialvideo,
+    quote: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+    name: "Sarah Williams",
+    title: "Product Designer",
+    image: "https://randomuser.me/api/portraits/women/44.jpg",
   },
   {
-    img: "https://randomuser.me/api/portraits/women/35.jpg",
-    name: "Anita Reddy",
-    role: "Interior Designer, Hyderabad",
-    desc: "This platform connects me with amazing clients looking to beautify their homes. It’s easy to showcase my work and build trust.",
-    videoUrl: testimonialvideo,
-  },
-  {
-    img: "https://randomuser.me/api/portraits/men/58.jpg",
-    name: "Vikram Singh",
-    role: "Freelancer, Mumbai",
-    desc: "Great visibility for my freelance services and products. I’ve been able to grow my interior design business faster than ever.",
-    videoUrl: testimonialvideo,
-  },
+    quote: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    name: "Michael Brown",
+    title: "CEO, Tech Solutions",
+    image: "https://randomuser.me/api/portraits/men/75.jpg",
+  }
 ];
 
-const TestimonialCard = ({ img, name, role, desc, videoUrl }) => {
-  const [showMore, setShowMore] = useState(false);
-
-  const limit = 100;
-  const isLong = desc.length > limit;
-  const shortText = desc.slice(0, limit);
-
+export default function TestimonialSlider() {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      viewport={{ once: true }}
-      className="bg-white border border-gray-200 rounded-xl shadow p-4 h-[480px] flex flex-col justify-between mx-2"
-    >
-      {/* Video Preview */}
-      <div className="mb-4 rounded overflow-hidden">
-        <video
-          className="w-full h-[200px] object-cover rounded"
-          src={videoUrl}
-          autoPlay
-          muted
-          loop
-          playsInline
-        />
-      </div>
-
-      {/* Client Info */}
-      <div>
-        <h4 className="font-semibold text-gray-800">{name}</h4>
-        <p className="text-sm text-gray-500 mb-2">{role}</p>
-        <p className="text-gray-700 text-sm">
-          {showMore ? desc : isLong ? shortText + "..." : desc}
-        </p>
-        {isLong && (
-          <button
-            onClick={() => setShowMore(!showMore)}
-            className="mt-2 text-blue-500 underline text-xs"
-          >
-            {showMore ? "See less" : "See more"}
-          </button>
-        )}
-      </div>
-    </motion.div>
-  );
-};
-
-const TestimonialSlider = () => {
-  return (
-    <div className="relative pb-24 md:pb-24">
-      {/* Header Section */}
-      <div className="relative bg-gray-300 py-12 md:py-24 md:px-8">
-        <div className="max-w-6xl mx-auto">
-          <div className="mb-8 md:mb-16">
-            <p className="text-sm font-semibold text-gray-500 uppercase">
-              What Our Clients Say
-            </p>
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2">
-              Real Stories From Our Home Design Community
-            </h1>
-            <p className="text-gray-600 mt-2">
-              Hear from homeowners, tenants, designers, and freelancers who’ve
-              transformed their spaces or businesses with us. From hiring pros to
-              buying interior products — it’s all possible here.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Slider Section */}
-      <div className="max-w-6xl mx-auto md:px-8">
-        <div className="relative -mt-10 md:-mt-20 w-full">
-          <Swiper
-            modules={[Autoplay]}
-            autoplay={{
-              delay: 4000,
-              disableOnInteraction: false,
-            }}
-            spaceBetween={20}
-            slidesPerView={1}
-            loop={true}
-            grabCursor={true}
-            breakpoints={{
-              768: { slidesPerView: 2 },
-              1024: { slidesPerView: 3 },
-            }}
-            className="pb-12"
-          >
-            {testimonials.map((item, index) => (
-              <SwiperSlide key={index}>
-                <TestimonialCard {...item} />
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </div>
-      </div>
+    <div className="w-full bg-white py-16 px-4">
+      <h2 className="text-center text-4xl uppercase mb-4 tracking-widest pb-10 text-gray-800">What They Say About Us?</h2>
+      
+      <Swiper
+        modules={[Pagination, Navigation]}
+        pagination={{ clickable: true }}
+        navigation
+        spaceBetween={30}
+        slidesPerView={2}
+        centeredSlides={true}
+        loop={true}
+        breakpoints={{
+          640: {
+            slidesPerView: 1,
+            spaceBetween: 20,
+          },
+          768: {
+            slidesPerView: 2,
+            spaceBetween: 30,
+          },
+        }}
+        className="max-w-6xl mx-auto "
+      >
+        {testimonials.map((item, index) => (
+          <SwiperSlide key={index}>
+            {({ isActive }) => (
+              <div className={`rounded-xl p-6 shadow-lg text-center flex flex-col items-center transition-all duration-300 ${isActive ? 'bg-[#2d6cdf] text-white' : 'bg-gray-100 text-gray-800 blur-sm'}`}>
+                <p className={`text-sm ${isActive ? 'opacity-80' : 'opacity-70'} max-w-xl mb-4`}>
+                  {item.quote}
+                </p>
+                <div className="flex mb-3 text-yellow-400">
+                  {[...Array(5)].map((_, i) => (
+                    <svg key={i} className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.184 3.64a1 1 0 00.95.69h3.813c.969 0 1.371 1.24.588 1.81l-3.084 2.24a1 1 0 00-.364 1.118l1.184 3.64c.3.921-.755 1.688-1.538 1.118l-3.084-2.24a1 1 0 00-1.175 0l-3.084 2.24c-.783.57-1.838-.197-1.538-1.118l1.184-3.64a1 1 0 00-.364-1.118l-3.084-2.24c-.783-.57-.38-1.81.588-1.81h3.813a1 1 0 00.95-.69l1.184-3.64z" />
+                    </svg>
+                  ))}
+                </div>
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className={`w-24 h-24 rounded-full border-4 shadow-md object-cover ${isActive ? 'border-white' : 'border-gray-300'}`}
+                />
+                <h3 className={`mt-4 text-lg font-semibold ${isActive ? 'text-white' : 'text-gray-800'}`}>{item.name}</h3>
+                <p className={`text-sm ${isActive ? 'opacity-80' : 'opacity-70'}`}>{item.title}</p>
+              </div>
+            )}
+          </SwiperSlide>
+        ))}
+      </Swiper>
     </div>
   );
-};
-
-export default TestimonialSlider;
+}

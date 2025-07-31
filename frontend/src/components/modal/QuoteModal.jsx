@@ -17,7 +17,7 @@ const QuoteModal = () => {
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center"
+  className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -30,15 +30,16 @@ const QuoteModal = () => {
             transition={{ type: "spring", stiffness: 300, damping: 20 }}
             style={{ top: "50%", position: "absolute" }}
           >
+            {/* ❌ Close Button */}
             <button
               onClick={closeModal}
-              className="absolute top-4 right-4 text-3xl text-gray-600 hover:text-red-500"
+              className="absolute top-4 right-4 text-3xl text-gray-600 hover:text-red-500 z-10"
             >
               &times;
             </button>
 
-            {/* Image Side with Overlay Text */}
-            <div className="md:w-1/2 relative h-64 md:h-auto">
+            {/* ✅ Image (Hidden on Mobile) */}
+            <div className="hidden md:block md:w-1/2 relative h-64 md:h-auto">
               <img
                 src={homeimage}
                 alt="Home Interior"
@@ -54,41 +55,42 @@ const QuoteModal = () => {
               </div>
             </div>
 
-            {/* Form Side */}
-            <div className="md:w-1/2 p-8 flex flex-col justify-center">
-              <Typography variant="h5" fontWeight="bold" gutterBottom>
-                Get a Free Quote
-              </Typography>
-              <Typography variant="body2" color="textSecondary" gutterBottom>
-                Tell us what you're looking for and we’ll reach out with your customized plan.
-              </Typography>
+            {/* ✅ Form Side (Full Width on Mobile) */}
+            <div className="w-full md:w-1/2 p-6 sm:p-8 flex flex-col justify-center items-center">
+              <div className="w-full max-w-md">
+                <Typography variant="h5" fontWeight="bold" gutterBottom>
+                  Get a Free Quote
+                </Typography>
+                <Typography variant="body2" color="textSecondary" gutterBottom>
+                  Tell us what you're looking for and we’ll reach out with your customized plan.
+                </Typography>
 
-              <Box component="form" sx={{ display: 'flex', flexDirection: 'column', gap: 2, mt: 1 }}>
-                <TextField label="Full Name" variant="outlined" fullWidth />
-                <TextField label="Email Address" type="email" variant="outlined" fullWidth />
-                <TextField label="Phone Number" type="tel" variant="outlined" fullWidth />
-                <TextField
-                  label="Tell us about your project"
-                  multiline
-                  rows={4}
-                  variant="outlined"
-                  fullWidth
-                />
-              <Button
-  variant="contained"
-  size="large"
-  sx={{
-    backgroundColor: "#D57651",
-    "&:hover": {
-      backgroundColor: "#c36645", // optional hover color
-    },
-    color: "#fff", // ensure text color is visible
-  }}
->
-  Request Quote
-</Button>
-
-              </Box>
+                <Box component="form" sx={{ display: 'flex', flexDirection: 'column', gap: 2, mt: 1 }}>
+                  <TextField label="Full Name" variant="outlined" fullWidth />
+                  <TextField label="Email Address" type="email" variant="outlined" fullWidth />
+                  <TextField label="Phone Number" type="tel" variant="outlined" fullWidth />
+                  <TextField
+                    label="Tell us about your project"
+                    multiline
+                    rows={4}
+                    variant="outlined"
+                    fullWidth
+                  />
+                  <Button
+                    variant="contained"
+                    size="large"
+                    sx={{
+                      backgroundColor: "#D57651",
+                      "&:hover": {
+                        backgroundColor: "#c36645",
+                      },
+                      color: "#fff",
+                    }}
+                  >
+                    Request Quote
+                  </Button>
+                </Box>
+              </div>
             </div>
           </motion.div>
         </motion.div>

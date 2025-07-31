@@ -8,7 +8,7 @@ import FaqPage from '../faq'
 // import EstimateSection from '../estimate'
 import TrustedPartnersSlider from '../designslider/partnersslider'
 import HomeDesign from '../homedesign/HomeDesign'
-import FourStepDesign from '../FourStepDesign/FourStepDesign'
+import FourStepDesign from '../AI/FourStepDesign/FourStepDesign'
 import BookingBanner from '../banner/BookingBanner '
 import ServiceSection from '../services/ServiceSection'
 import SecureOptionsSection from '../services/SecureOptionsSection'
@@ -18,29 +18,43 @@ import AIPoweredEcosystemSection from '../AIPoweredEcosystemSection'
 import StepCarousel from '../StepCarousel'
 import TrendSlider from '../designslider/TrendingSlider'
 
+import ConsultationSection from '../banner/BookingBanner '
+import SawtarUnique from '../AI/SawtarUnique'
+import MagazinePage from '../magazines/MagazinePage'
+import MagazineSlider from '../magazines/MagazinePage'
+import SocialSection from '../social/Index'
+import Homevideo from '../homedesign/Homevideo'
+
 const Home = () => {
   return (
 <>
 <HeroSection/>
-<AIPoweredEcosystemSection/>
 <WhyChooseUs/>
 <HomeDesign/>
-<FourStepDesign/>
-<StepCarousel/>
+{/* <FourStepDesign/> */}
+<AIPoweredEcosystemSection/>
+<Homevideo/>
+<ConsultationSection/>
+<SawtarUnique/>
+<StepCarousel/> 
 
-<BookingBanner/>
-<ServiceSection/>
-<SecureOptionsSection/>
+{/* <CompactWhyWeBest/> */}
+  <ServiceSection/>
+
 {/* <CategorySlider/> */}
 {/* <InteriorEcommerceSection/> */}
 
 {/* <EstimateSection/> */}
 {/* <Stepper/> */}
-{/* <TestimonialSlider/> */}
 {/* <TrustedPartnersSlider/> */}
 {/* <FaqPage/> */}
-<TrendSlider/>
 <EcommerceBanner/>
+
+<TrendSlider/>
+<MagazineSlider/>
+<SocialSection/>
+<TestimonialSlider/>
+
 </>  )
 }
 

@@ -17,24 +17,6 @@ const servicesData = {
       title: "Industrial Kitchen",
       description: "Rugged and stylish kitchen makeover.",
       image: "https://media.istockphoto.com/id/1487845819/photo/new-clean-resin-vinyl-floor-in-commercial-professional-bakery-kitchen-and-stainless-steel.jpg?s=612x612&w=0&k=20&c=iIpC9H2EUzNQo6fDlAdvsjQT44xmT0TvYoEY4ZW1434="
-    },
-    {
-      id: 4,
-      title: "Vintage Dining Room",
-      description: "Bring timeless charm to your meals.",
-      image: "https://media.istockphoto.com/id/182746390/photo/dining-room-of-a-traditional-victorian-home-interior.jpg?s=612x612&w=0&k=20&c=a8OUd2B7ylpEidUKP6_6vlMYdF-HGLWWUl7HZF8z5mg="
-    },
-    {
-      id: 5,
-      title: "Bohemian Living Room",
-      description: "Expressive and artsy living spaces.",
-      image: "https://i.ytimg.com/vi/y9QlhutrMbE/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDrD2R0G1nWPQwPIl44rOrfrrKFzA"
-    },
-    {
-      id: 6,
-      title: "Modern Kids Room",
-      description: "Playful and functional design for kids.",
-      image: "https://media.designcafe.com/wp-content/uploads/2020/05/17182000/kids-bedroom-design-with-platform-bed-with-drawers-for-storage.jpg"
     }
   ],
   "Architects": [
@@ -54,24 +36,6 @@ const servicesData = {
       id: 3,
       title: "Commercial Complex Design",
       description: "Functional commercial infrastructure.",
-      image: "https://images.woodenstreet.de/image/data%2FLooks%2Fberlin1.jpg"
-    },
-    {
-      id: 4,
-      title: "Hilltop Villa Concept",
-      description: "Stunning elevation and panoramic views.",
-      image: "https://images.woodenstreet.de/image/data%2FLooks%2Fberlin1.jpg"
-    },
-    {
-      id: 5,
-      title: "Multiplex Layout Design",
-      description: "Innovative and people-centric plans.",
-      image: "https://images.woodenstreet.de/image/data%2FLooks%2Fberlin1.jpg"
-    },
-    {
-      id: 6,
-      title: "Museum Architecture",
-      description: "Combining tradition with modern style.",
       image: "https://images.woodenstreet.de/image/data%2FLooks%2Fberlin1.jpg"
     }
   ],
@@ -93,24 +57,6 @@ const servicesData = {
       title: "Pipe Maintenance",
       description: "Inspection and leak prevention.",
       image: "https://images.woodenstreet.de/image/data%2FLooks%2Fberlin1.jpg"
-    },
-    {
-      id: 4,
-      title: "Drain Cleaning",
-      description: "Unclog and sanitize drainage systems.",
-      image: "https://images.woodenstreet.de/image/data%2FLooks%2Fberlin1.jpg"
-    },
-    {
-      id: 5,
-      title: "Shower Installation",
-      description: "Stylish and reliable shower fittings.",
-      image: "https://images.woodenstreet.de/image/data%2FLooks%2Fberlin1.jpg"
-    },
-    {
-      id: 6,
-      title: "Sink Repair",
-      description: "Quick fix and fitting services for sinks.",
-      image: "https://images.woodenstreet.de/image/data%2FLooks%2Fberlin1.jpg"
     }
   ],
   "Electricians": [
@@ -131,23 +77,24 @@ const servicesData = {
       title: "CCTV Wiring",
       description: "Secure your home with proper setup.",
       image: "https://images.woodenstreet.de/image/data%2FLooks%2Fberlin1.jpg"
-    },
+    }
+  ], "ghd": [
     {
-      id: 4,
-      title: "Switchboard Fix",
-      description: "Replace or upgrade old switchboards.",
+      id: 1,
+      title: "Smart Home Wiring",
+      description: "Get your home ready for automation.",
       image: "https://images.woodenstreet.de/image/data%2FLooks%2Fberlin1.jpg"
     },
     {
-      id: 5,
-      title: "Generator Setup",
-      description: "Install backup power for emergencies.",
+      id: 2,
+      title: "AC Unit Setup",
+      description: "Safe and professional AC installations.",
       image: "https://images.woodenstreet.de/image/data%2FLooks%2Fberlin1.jpg"
     },
     {
-      id: 6,
-      title: "Outdoor Lighting",
-      description: "Install and secure outdoor illumination.",
+      id: 3,
+      title: "CCTV Wiring",
+      description: "Secure your home with proper setup.",
       image: "https://images.woodenstreet.de/image/data%2FLooks%2Fberlin1.jpg"
     }
   ]
