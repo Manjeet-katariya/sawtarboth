@@ -1,7 +1,9 @@
+
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { useState, useEffect, Suspense, lazy } from 'react';
+import { useSelector } from 'react-redux';
 import './App.css';
-
+import { Navigate } from 'react-router-dom';
 import Navbar from './components/navbar/index.jsx';
 import Footer from './components/footer/footer';
 import FloatingIcons from './components/FloatingIcons';
@@ -9,7 +11,6 @@ import QuoteModal from './components/modal/QuoteModal.jsx';
 import ScrollToTop from './components/ScrollToTop.js';
 import Loader from './components/Loader.jsx';
 import FreelancerNavbar from './components/navbar/FreelancerNavbar.jsx';
-import Ecommerce from './components/ecommerce/B2C/Home.jsx';
 import EcommerceNavbar from './components/navbar/EcommerceNavbar.jsx';
 import ProductFilterPage from './components/ecommerce/ProductFilterPage.jsx';
 import Freelisting from './components/freelancers/Listing/Free-listing.jsx';
@@ -19,22 +20,26 @@ import Businesspage from './components/freelancers/Listing/Businesspage.jsx';
 import Productdetails from './components/ecommerce/Productdetails.jsx';
 import MainEcommercePage from './components/ecommerce/Index';
 import HomeB2B from './components/ecommerce/B2B/Home';
-import B2BEcommerce from './components/ecommerce/B2B/Home';
+import HomeB2C from './components/ecommerce/B2C/Home';
 import CartPage from './components/ecommerce/CartPage';
 import CmsApp from './components/CMS/CmsApp';
 import AITool from './components/AI/Tool/AITool';
 const NotFound = lazy(() => import('./components/NotFound'));
 import { DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
+import Login from './components/login';
+import Profile from './components/CMS/components/Profile/Profile';
+import Employeedashboard from './components/CMS/pages/Employeedashboard';
+import Customerdashboard from './components/CMS/pages/Customerdashboard';
+import AdminLogin from './components/login/AdminLogin';
+import SellerPage from './components/ecommerce/B2C/SellerPage';
+import Sellerb2b from './components/ecommerce/B2C/Sellerb2b';
 
 // Lazy-loaded components
 const Home = lazy(() => import('./components/homepage/Home'));
-const Login = lazy(() => import('./components/login'));
-const ProSignIn = lazy(() => import('./components/ProSignIn'));
 const Consult = lazy(() => import('./components/consultation/Consult'));
 const Designs = lazy(() => import('./components/AI/Designs'));
 const Quotation = lazy(() => import('./components/quotation/Quotation'));
-const Index = lazy(() => import('./components/ecommerce/Index'));
 const Social = lazy(() => import('./components/social/Index'));
 const Howitworks = lazy(() => import('./components/How-it-works/Index'));
 const Completeproductview = lazy(() => import('./components/Completeproductview'));
@@ -52,34 +57,48 @@ const Bedroom = lazy(() => import('./components/Interiorsection/bedroom/Index'))
 const Registration = lazy(() => import('./components/freelancers/Registeration'));
 const Magazine = lazy(() => import('./components/magazines/Index'));
 
+// PrivateRoute component for protected routes
+function PrivateRoute({ children, allowedRoles }) {
+  const { user, loading } = useSelector((state) => state.auth);
+  const location = useLocation();
+
+  if (loading) return <Loader />;
+  if (!user || !user.role?.code)
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  if (allowedRoles && !allowedRoles.includes(user.role.code))
+    return <Navigate to="/" replace />;
+  return children;
+}
+
 // LayoutWrapper manages visibility
 function LayoutWrapper({ children }) {
   const location = useLocation();
-  const is404 = children.type === NotFound || 
-               (children.props && children.props.children && children.props.children.type === NotFound);
 
-  const hideNavbar = [
+  const hideNavbarPaths = [
     '/sawtar/login',
-    '/sawtar/pro-login',
     '/sawtar/quotation',
     '/sawtar/freelancer/browse-category',
     '/sawtar/freelancer/category',
     '/sawtar/ecommerce/filter',
     '/sawtar/freelancer/free-listing',
-    '/sawtar/ecommerce/b2c', 
+    '/sawtar/ecommerce/b2c',
     '/sawtar/ecommerce',
     '/sawtar/freelancer/create-business',
     '/sawtar/designs/Tool',
-    '/sawtar/cms',
-    '/sawtar/cms/*'
-  ].includes(location.pathname) || 
-  location.pathname.startsWith('/sawtar/ecommerce/product/') ||
-  location.pathname.startsWith('/sawtar/ecommerce/') ||
-  location.pathname.startsWith('/sawtar/cms/') || is404
+    '/dashboard',
+    '/sawtar/customer/dashboard',
+    '/sawtar/admin/login',    '/sawtar/ecommerce/seller','/sawtar/ecommerce/cart'
 
-  const showFreelancerNavbar = 
+  ];
+
+  const hideNavbar =
+    hideNavbarPaths.includes(location.pathname) ||
+    location.pathname.startsWith('/sawtar/ecommerce/product/') ||
+    location.pathname.startsWith('/dashboard/');
+
+  const showFreelancerNavbar =
     location.pathname === '/sawtar/freelancer/browse-category' ||
-    location.pathname === '/sawtar/freelancer/free-listing' || 
+    location.pathname === '/sawtar/freelancer/free-listing' ||
     location.pathname === '/sawtar/freelancer/category' ||
     location.pathname === '/sawtar/freelancer/create-business';
 
@@ -87,22 +106,29 @@ function LayoutWrapper({ children }) {
     location.pathname === '/sawtar/ecommerce/b2c' ||
     location.pathname === '/sawtar/ecommerce/filter' ||
     location.pathname === '/sawtar/ecommerce' ||
-    location.pathname.startsWith('/sawtar/ecommerce/product/') ||
-    location.pathname.startsWith('/sawtar/ecommerce/');
+        location.pathname === '/sawtar/ecommerce/cart' ||
 
-  const hideFooter = [
+    location.pathname.startsWith('/sawtar/ecommerce/product/');
+
+  const hideFooterPaths = [
     '/sawtar/login',
-    '/sawtar/pro-login',
     '/sawtar/quotation',
-    '/sawtar/cms',
     '/sawtar/designs/Tool',
-    '/sawtar/cms/*'
-  ].includes(location.pathname) ||
-  location.pathname.startsWith('/sawtar/cms/') ||is404
+    '/dashboard',
+    '/sawtar/customer/dashboard',
+    '/sawtar/profile',
+    '/sawtar/admin/login',
+        '/sawtar/ecommerce/seller'
 
-  const hideQuoteModal = [
+  ];
+
+  const hideFooter =
+    hideFooterPaths.includes(location.pathname) ||
+    location.pathname.startsWith('/dashboard/') ||
+    location.pathname.startsWith('/sawtar/profile/');
+
+  const hideQuoteModalPaths = [
     '/sawtar/login',
-    '/sawtar/pro-login',
     '/sawtar/quotation',
     '/sawtar/freelancer/browse-category',
     '/sawtar/freelancer/registration',
@@ -112,20 +138,30 @@ function LayoutWrapper({ children }) {
     '/sawtar/freelancer/create-business',
     '/sawtar/freelancer/business',
     '/sawtar/freelancer/profile',
-            '/sawtar/designs/Tool',
+    '/sawtar/designs/Tool',
+    '/dashboard',
+    '/sawtar/customer/dashboard',
+    '/sawtar/admin/login',
+    '/sawtar/ecommerce/seller',
+    '/sawtar/ecommerce/product'
+  ];
 
-    '/sawtar/cms',
-    '/sawtar/cms/*'
-  ].includes(location.pathname) ||
-  location.pathname.startsWith('/sawtar/cms/') ||is404
+  const hideQuoteModal =
+    hideQuoteModalPaths.includes(location.pathname) ||
+    location.pathname.startsWith('/dashboard/')||location.pathname.startsWith('/sawtar/ecommerce/product')||location.pathname.startsWith('/sawtar/ecommerce/cart')
 
-  const hideFloatingIcons = [
-    '/sawtar/cms',
-        '/sawtar/designs/Tool',
-    '/sawtar/cms/*'
-  ].includes(location.pathname) ||
-  location.pathname.startsWith('/sawtar/cms/') ||is404;
+  const hideFloatingIconsPaths = [
+    '/dashboard',
+    '/sawtar/customer/dashboard',
+    '/sawtar/designs/Tool',
+    '/sawtar/profile',
+    '/sawtar/admin/login','/sawtar/ecommerce/seller','/sawtar/ecommerce/product'
 
+  ];
+
+  const hideFloatingIcons =
+    hideFloatingIconsPaths.includes(location.pathname) ||
+    location.pathname.startsWith('/dashboard/')||location.pathname.startsWith('/sawtar/ecommerce/product')||location.pathname.startsWith('/sawtar/ecommerce/cart');
 
   return (
     <div className="min-h-screen relative">
@@ -141,80 +177,78 @@ function LayoutWrapper({ children }) {
 }
 
 function App() {
-  const [loading, setLoading] = useState(true);
-  const location = useLocation();
-
-  // Route change loader (for transitions)
-  useEffect(() => {
-    let mounted = true;
-    setLoading(true);
-
-    const timer = setTimeout(() => {
-      if (mounted) setLoading(false);
-    }, 800);
-
-    return () => {
-      mounted = false;
-      clearTimeout(timer);
-    };
-  }, [location.pathname]);
-
   return (
-    <>
-      {loading && <Loader />}
-      <LayoutWrapper>
-        <ScrollToTop />
-        <Suspense fallback={<Loader />}>
-          <Routes>
-            <Route path="/sawtar/" element={<Home />} />
-            <Route path="/sawtar/login" element={<Login />} />
-            <Route path="/sawtar/pro-login" element={<ProSignIn />} />
-            <Route path="/sawtar/consultation" element={<Consult />} />
-            <Route path="/sawtar/designs" element={<Designs />} />
-                        <Route path="/sawtar/designs" element={<Designs />} />
-<Route
-  path="/sawtar/designs/Tool"
-  element={
-    <DndProvider backend={HTML5Backend}>
-      <AITool />
-    </DndProvider>
-  }
-/>
+    <LayoutWrapper>
+      <ScrollToTop />
+      <Suspense fallback={<Loader />}>
+        <Routes>
+          <Route path="/sawtar/" element={<Home />} />
+          <Route path="/sawtar/login" element={<Login />} />
+          <Route path="/sawtar/admin/login" element={<AdminLogin />} />
+          <Route path="/sawtar/consultation" element={<Consult />} />
+          <Route path="/sawtar/designs" element={<Designs />} />
+          <Route
+            path="/sawtar/designs/Tool"
+            element={
+              <DndProvider backend={HTML5Backend}>
+                <AITool />
+              </DndProvider>
+            }
+          />
+          <Route path="/sawtar/quotation" element={<Quotation />} />
+          <Route path="/sawtar/ecommerce" element={<MainEcommercePage />} />
+          <Route path="/sawtar/ecommerce/b2c" element={<HomeB2C />} />
+                    <Route path="/sawtar/ecommerce/seller" element={<SellerPage />} />
+                    <Route path="/sawtar/ecommerce/seller/b2b" element={<Sellerb2b />} />
 
-            <Route path="/sawtar/quotation" element={<Quotation />} />
-            <Route path="/sawtar/ecommerce" element={<MainEcommercePage />} />
-            <Route path="/sawtar/ecommerce/b2c" element={<Ecommerce />} />
-            <Route path="/sawtar/ecommerce/b2b" element={<B2BEcommerce />} />
-            <Route path="/sawtar/ecommerce/cart" element={<CartPage />} />
-            <Route path="/sawtar/ecommerce/filter" element={<ProductFilterPage />} />
-            <Route path="/sawtar/ecommerce/product/:id" element={<Productdetails />} />
-            <Route path="/sawtar/social" element={<Social />} />
-            <Route path="/sawtar/how-it-works" element={<Howitworks />} />
-            <Route path="/sawtar/project-view" element={<Completeproductview />} />
-            <Route path="/sawtar/designers" element={<Designers />} />
-            <Route path="/sawtar/freelancer" element={<Freelancers />} />
-            <Route path="/sawtar/freelancer/browse-category" element={<Browsecategory />} />
-            <Route path="/sawtar/freelancer/category" element={<Category />} />
-            <Route path="/sawtar/freelancer/home" element={<Mainfreelancers />} />
-            <Route path="/sawtar/freelancer/profile" element={<FreelancerProfile />} />
-            <Route path="/sawtar/freelancer/free-listing" element={<Freelisting />} />
-            <Route path="/sawtar/freelancer/create-business" element={<CreateBusiness />} />
-            <Route path="/sawtar/freelancer/business" element={<Businesspage />} />
-            <Route path="/sawtar/interior/living-room" element={<LivingRoom />} />
-            <Route path="/sawtar/interior/bathroom" element={<Bathroom />} />
-            <Route path="/sawtar/interior/bedroom" element={<Bedroom />} />
-            <Route path="/sawtar/interior/modular-kitchen" element={<Kitchen />} />
-            <Route path="/sawtar/interior/study-room" element={<Studyroom />} />
-            <Route path="/sawtar/interior/wardrobe" element={<Wardrobe />} />
-            <Route path="/sawtar/freelancer/registration" element={<Registration />} />
-            <Route path="/sawtar/magazines" element={<Magazine />} />
-             <Route path="/sawtar/cms/*" element={<CmsApp />} /> 
-              <Route path="*" element={<NotFound />} />
-
-          </Routes>
-        </Suspense>
-      </LayoutWrapper>
-    </>
+          <Route path="/sawtar/ecommerce/b2b" element={<HomeB2B />} />
+          <Route path="/sawtar/ecommerce/cart" element={<CartPage />} />
+          <Route path="/sawtar/ecommerce/filter" element={<ProductFilterPage />} />
+          <Route path="/sawtar/ecommerce/product/:id" element={<Productdetails />} />
+          <Route path="/sawtar/social" element={<Social />} />
+          <Route path="/sawtar/how-it-works" element={<Howitworks />} />
+          <Route path="/sawtar/project-view" element={<Completeproductview />} />
+          <Route path="/sawtar/designers" element={<Designers />} />
+          <Route path="/sawtar/freelancer" element={<Freelancers />} />
+          <Route path="/sawtar/freelancer/browse-category" element={<Browsecategory />} />
+          <Route path="/sawtar/freelancer/category" element={<Category />} />
+          <Route path="/sawtar/freelancer/home" element={<Mainfreelancers />} />
+          <Route path="/sawtar/freelancer/profile" element={<FreelancerProfile />} />
+          <Route path="/sawtar/freelancer/free-listing" element={<Freelisting />} />
+          <Route path="/sawtar/freelancer/create-business" element={<CreateBusiness />} />
+          <Route path="/sawtar/freelancer/business" element={<Businesspage />} />
+          <Route path="/sawtar/freelancer/registration" element={<Registration />} />
+          <Route path="/sawtar/interior/living-room" element={<LivingRoom />} />
+          <Route path="/sawtar/interior/bathroom" element={<Bathroom />} />
+          <Route path="/sawtar/interior/bedroom" element={<Bedroom />} />
+          <Route path="/sawtar/interior/modular-kitchen" element={<Kitchen />} />
+          <Route path="/sawtar/interior/study-room" element={<Studyroom />} />
+          <Route path="/sawtar/interior/wardrobe" element={<Wardrobe />} />
+          <Route path="/sawtar/magazines" element={<Magazine />} />
+          <Route path="/sawtar/profile" element={<Profile />} />
+          <Route path="/sawtar/customer/dashboard" element={<Customerdashboard />} />
+            <Route
+            path="/dashboard/:roleSlug/*"
+            element={
+              <PrivateRoute
+                allowedRoles={["0", "1", "2", "3", "6", "5", "8", "7", "11","12"]}
+              >
+                <CmsApp />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/sawtar/"
+            element={
+              <PrivateRoute allowedRoles={['2']}>
+                <Home />
+              </PrivateRoute>
+            }
+          />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+    </LayoutWrapper>
   );
 }
 

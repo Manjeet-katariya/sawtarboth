@@ -267,7 +267,7 @@ setTimeout(() => {
             </Typography>
             <IconButton
               edge="end"
-              color="inherit"
+    className="bg-gray-200 text-gray-700 hover:bg-gray-300 px-4 py-2 rounded-lg shadow-sm"
               onClick={onClose}
               sx={{ 
                 ml: 'auto', 

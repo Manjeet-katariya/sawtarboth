@@ -1,33 +1,27 @@
-import { CmsProvider } from '../../contexts/CmsContext';
-import { useCmsContext } from '../../contexts/CmsContext';
-import Sidebar from './Sidebar';
-import Topbar from './Topbar';
-import BackToTop from './BackToTop';
+// components/layout/CmsLayout.js
+import React from "react";
+import { CmsProvider, useCmsContext } from "../../contexts/CmsContext";
+import Sidebar from "./Sidebar";
+import Topbar from "./Topbar";
+import BackToTop from "./BackToTop";
 
 const CmsLayoutContent = ({ children }) => {
-  const { sidebarCollapsed } = useCmsContext();
+  const { sidebarCollapsed, isMobile } = useCmsContext();
+
+  const mainMargin = isMobile || sidebarCollapsed ? "ml-0" : "ml-64";
 
   return (
     <div className="min-h-screen bg-gray-50 text-gray-900 flex">
-      {/* Sidebar */}
       <Sidebar />
-      
-      {/* Main content area - adjusts width based on sidebar state */}
-      <div className="flex-1 flex flex-col overflow-hidden transition-all duration-300"
-       
-      >
-        {/* Topbar */}
+
+      <div className={`flex-1 flex flex-col overflow-hidden transition-all duration-300 ${mainMargin}`}>
         <Topbar />
-        
-        {/* Scrollable content */}
-        <main className={`flex-1 overflow-y-auto pt-16 pb-6 transition-all duration-300
-          ${sidebarCollapsed ? 'ml-20' : 'ml-64'}`}
-        >
-          <div className="max-w-full px-4 py-8 sm:px-6 lg:px-8 mx-auto">
-            {children}
+
+        <main className="flex-1 overflow-y-auto pt-16 pb-6 bg-gray-300">
+          <div className="max-w-full px-4 py-6 sm:px-6 lg:px-8 mx-auto w-full">
+              {children}
+           
           </div>
-          
-          {/* Back to top button */}
           <BackToTop />
         </main>
       </div>
@@ -35,14 +29,10 @@ const CmsLayoutContent = ({ children }) => {
   );
 };
 
-const CmsLayout = ({ children }) => {
-  return (
-    <CmsProvider>
-      <CmsLayoutContent>
-        {children}
-      </CmsLayoutContent>
-    </CmsProvider>
-  );
-};
+const CmsLayout = ({ children }) => (
+  <CmsProvider>
+    <CmsLayoutContent>{children}</CmsLayoutContent>
+  </CmsProvider>
+);
 
 export default CmsLayout;

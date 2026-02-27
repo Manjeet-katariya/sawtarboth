@@ -1,14 +1,28 @@
+// src/components/EcommerceNavbar.js
 import React, { useState, useRef, useEffect } from "react";
 import { FaBars, FaTimes, FaSearch, FaMapMarkerAlt, FaChevronDown } from "react-icons/fa";
-import { FiUser } from "react-icons/fi";
+import { FiUser } from "react-icons/fi";  // ✅ Correct package
 import { TbEye } from "react-icons/tb";
 import { BsTruck } from "react-icons/bs";
 import { CiShoppingCart } from "react-icons/ci";
+
 import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import roomImage from '../../assets/img/ecommerce/product.png';
-import productImage from '../../assets/img/ecommerce/product.png';
 import AiDesigner from "../ecommerce/AiDesigner";
+import { useSelector, useDispatch } from 'react-redux';
+import { logoutUser } from '../../manageApi/store/authSlice'; // Adjust path
+import { useCart } from '../../manageApi/context/CartContext'; // Adjust path
+import Box from '@mui/material/Box';
+import Avatar from '@mui/material/Avatar';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import IconButton from '@mui/material/IconButton';
+import Typography from '@mui/material/Typography';
+import Tooltip from '@mui/material/Tooltip';
+import Divider from '@mui/material/Divider';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import Logout from '@mui/icons-material/Logout';
+import axios from "axios";
 
 const EcommerceNavbar = () => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -16,27 +30,21 @@ const EcommerceNavbar = () => {
   const [showLocationDropdown, setShowLocationDropdown] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState("All Locations");
   const [hoveredCategory, setHoveredCategory] = useState(null);
-  const [showAIOffCanvas, setShowAIOffCanvas] = useState(false);
-  const [zoomLevel, setZoomLevel] = useState(1);
-  const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
   const dropdownRef = useRef(null);
   const [dropdownPosition, setDropdownPosition] = useState('left');
+  const { cartCount } = useCart(); // Get cart count
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { user, token } = useSelector((state) => state.auth);
+  const [userData, setUserData] = useState(null);
+  const [anchorEl, setAnchorEl] = useState(null);
+  const open = Boolean(anchorEl);
 
   const handleOpen = () => setShowModal(true);
   const handleClose = () => setShowModal(false);
 
-  // Sample user profile image
-  const userProfileImage = "https://randomuser.me/api/portraits/women/44.jpg";
-
-  // Sample product for AI view
-  const sampleProduct = {
-    id: 1,
-    name: 'Elysian Sofa',
-    image: productImage,
-    dimensions: '84"W x 38"D x 32"H',
-    colors: ['gray', 'beige', 'black']
-  };
+ 
 
   const locations = [
     "All Locations",
@@ -169,6 +177,54 @@ const EcommerceNavbar = () => {
       ]
     }
   ];
+  const fetchUserData = async () => {
+    if (!token || !user || user.role?.code !== "2") {
+      setUserData(null);
+      return;
+    }
+
+    try {
+      const response = await axios.get(
+        "http://localhost:5000/api/customer/profile",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      const data = response.data;
+
+      if (data.success && data.customer?.role?.code === "2") {
+        setUserData(data.customer);
+      } else {
+        setUserData(null);
+        dispatch(logoutUser());
+      }
+    } catch (error) {
+      console.error("Error fetching user data:", error);
+      setUserData(null);
+      dispatch(logoutUser());
+    }
+  };
+
+  useEffect(() => {
+    fetchUserData();
+  }, [user, token, dispatch]);
+
+  const handleLogout = async () => {
+    await dispatch(logoutUser());
+    navigate('/sawtar/');
+  };
+
+  const handleMenuClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleMenuClose = () => {
+    setAnchorEl(null);
+  };
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -178,19 +234,6 @@ const EcommerceNavbar = () => {
     }
   };
 
-  const handleZoomIn = () => {
-    setZoomLevel((prev) => Math.min(prev + 0.1, 2));
-  };
-
-  const handleZoomOut = () => {
-    setZoomLevel((prev) => Math.max(prev - 0.1, 0.5));
-  };
-
-  const handleZoomSlider = (e) => {
-    setZoomLevel(parseFloat(e.target.value));
-  };
-
-  // Calculate dropdown position based on viewport
   const calculateDropdownPosition = (categoryIndex) => {
     if (typeof window !== 'undefined') {
       const viewportWidth = window.innerWidth;
@@ -232,11 +275,11 @@ const EcommerceNavbar = () => {
 
           {/* Center: Search Bar (Desktop) */}
           <div className="hidden md:flex flex-1 max-w-2xl mx-8">
-            <form onSubmit={handleSearch} className="w-full flex">
+            <form onSubmit={handleSearch} className="w-full flex rounded-full overflow-hidden border border-gray-300 focus-within:border-[#D26C44] focus-within:shadow-md transition-all">
               <div className="relative">
                 <button
                   type="button"
-                  className="flex items-center h-full px-3 py-2 text-sm border border-gray-300 bg-gray-50 text-gray-700 hover:bg-gray-100"
+                  className="flex items-center h-full px-4 text-sm bg-gray-50 text-gray-700 hover:bg-gray-100"
                   onClick={() => setShowLocationDropdown(!showLocationDropdown)}
                 >
                   <FaMapMarkerAlt className="mr-1" />
@@ -245,7 +288,7 @@ const EcommerceNavbar = () => {
                 <AnimatePresence>
                   {showLocationDropdown && (
                     <motion.div
-                      className="absolute left-0 mt-1 w-48 bg-white shadow-lg z-50"
+                      className="absolute left-0 mt-1 w-48 bg-white shadow-lg z-50 rounded-md border border-gray-200"
                       initial={{ opacity: 0, y: -10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
@@ -273,7 +316,7 @@ const EcommerceNavbar = () => {
                 <input
                   type="text"
                   placeholder="Search for products..."
-                  className="w-full h-full py-2 px-4 pr-10 border-t border-b border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#D26C44] focus:border-transparent"
+                  className="w-full h-full py-2 px-4 pr-10 focus:outline-none"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -285,12 +328,6 @@ const EcommerceNavbar = () => {
                   <FaSearch />
                 </button>
               </div>
-              <button
-                type="submit"
-                className="px-4 py-2 bg-[#D26C44] text-white hover:bg-[#c45a34]"
-              >
-                Search
-              </button>
             </form>
           </div>
 
@@ -304,52 +341,102 @@ const EcommerceNavbar = () => {
               <FaSearch size={18} />
             </button>
             <Link
-              to="/sawtar/ecommerce/cart"
+              to="/sawtar/ecommerce/orders"
               className="p-2 text-gray-700 hover:text-[#D26C44] relative"
-              aria-label="Cart"
+              aria-label="Orders"
             >
-              <div className="relative">
-                <BsTruck size={20} />
-              </div>
+              <BsTruck size={20} />
             </Link>
             <Link
               to="/sawtar/ecommerce/cart"
               className="p-2 text-gray-700 hover:text-[#D26C44] relative"
               aria-label="Cart"
             >
-              <div className="relative">
-                <CiShoppingCart size={20} />
-                <span className="absolute -top-2 -right-2 bg-[#D26C44] text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
-                  3
+              <CiShoppingCart size={20} />
+              {cartCount > 0 && (
+                <span className="absolute -top-1 -right-1 bg-[#D26C44] text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
+                  {cartCount}
                 </span>
-              </div>
+              )}
             </Link>
-            {/* AI View Design Button */}
             <button
               onClick={handleOpen}
-              className="p-2 text-[#D26C44] border border-[#D26C44] rounded-md flex items-center space-x-2 animate-pulse hover:animate-none transition-transform duration-500 hover:scale-110"
+              className="p-2 text-[#D26C44] border border-[#D26C44] rounded-md flex items-center space-x-2 hover:bg-[#D26C44]/10 transition-colors"
               aria-label="AI View Design"
             >
-              <span className="text-sm font-medium flex items-center gap-1">
-                <TbEye size={16} />
-                View Space
-              </span>
+              <TbEye size={16} />
+              <span className="text-sm font-medium hidden md:inline">View Space</span>
             </button>
-            <div className="relative">
-              <Link
-                to="/sawtar/account"
-                className="flex items-center"
-                aria-label="Account"
+            {userData ? (
+              <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                <Tooltip title="Account settings">
+                  <IconButton
+                    onClick={handleMenuClick}
+                    size="small"
+                  >
+                    <Avatar sx={{ width: 32, height: 32, bgcolor: '#D26C44' }}>
+                      {userData.name?.charAt(0).toUpperCase() || 'U'}
+                    </Avatar>
+                  </IconButton>
+                </Tooltip>
+                <Menu
+                  anchorEl={anchorEl}
+                  open={open}
+                  onClose={handleMenuClose}
+                  onClick={handleMenuClose}
+                  slotProps={{
+                    paper: {
+                      elevation: 0,
+                      sx: {
+                        overflow: 'visible',
+                        filter: 'drop-shadow(0px 2px 8px rgba(0,0,0,0.32))',
+                        mt: 1.5,
+                        '& .MuiAvatar-root': {
+                          width: 32,
+                          height: 32,
+                          ml: -0.5,
+                          mr: 1,
+                        },
+                        '&::before': {
+                          content: '""',
+                          display: 'block',
+                          position: 'absolute',
+                          top: 0,
+                          right: 14,
+                          width: 10,
+                          height: 10,
+                          bgcolor: 'background.paper',
+                          transform: 'translateY(-50%) rotate(45deg)',
+                          zIndex: 0,
+                        },
+                      },
+                    },
+                  }}
+                  transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+                  anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+                >
+                  <MenuItem onClick={() => navigate('/sawtar/profile')}>
+                    <Avatar sx={{ bgcolor: '#D26C44' }} />
+                    Profile
+                  </MenuItem>
+                  <Divider />
+                  <MenuItem onClick={handleLogout}>
+                    <ListItemIcon>
+                      <Logout fontSize="small" />
+                    </ListItemIcon>
+                    Logout
+                  </MenuItem>
+                </Menu>
+              </Box>
+            ) : (
+              <button
+                onClick={() => navigate('/sawtar/login')}
+                className="p-2 text-gray-700 hover:text-[#D26C44]"
+                aria-label="Login"
               >
-                <div className="w-8 h-8 rounded-full overflow-hidden border-2 border-gray-200 hover:border-[#D26C44]">
-                  <img 
-                    src={userProfileImage} 
-                    alt="User profile" 
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </Link>
-            </div>
+                <FiUser size={20} />
+              </button>
+            )}
           </div>
         </div>
 
@@ -414,7 +501,7 @@ const EcommerceNavbar = () => {
 
       {/* Desktop Categories */}
       <div className="hidden md:block bg-gray-50 border-t border-gray-200">
-        <div className="container mx-auto px-4 sm:px-6">
+        <div className="container mx-auto ">
           <nav className="flex justify-center">
             <ul className="flex space-x-1">
               {homeCategories.map((category, index) => (
@@ -490,7 +577,6 @@ const EcommerceNavbar = () => {
           </nav>
         </div>
       </div>
-
       {/* Mobile Categories */}
       <AnimatePresence>
         {isMobileOpen && (

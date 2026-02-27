@@ -140,7 +140,7 @@ const FreelancerNavbar = () => {
           <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 2 }}>
             {/* Free Listing Link */}
             <Button 
-              color="inherit" 
+    className="bg-gray-200 text-gray-700 hover:bg-gray-300 px-4 py-2 rounded-lg shadow-sm"
               sx={{ fontWeight: 500 }}
               onClick={() => navigate("/sawtar/freelancer/free-listing")}
             >
@@ -151,7 +151,7 @@ const FreelancerNavbar = () => {
             <IconButton
               size="large"
               aria-label="show notifications"
-              color="inherit"
+    className="bg-gray-200 text-gray-700 hover:bg-gray-300 px-4 py-2 rounded-lg shadow-sm"
               onClick={handleNotificationsToggle}
             >
               <StyledBadge color="error" variant="dot" invisible={!hasNotifications}>
@@ -237,7 +237,7 @@ const FreelancerNavbar = () => {
               aria-controls="profile-menu"
               aria-haspopup="true"
               onClick={handleProfileMenuOpen}
-              color="inherit"
+    className="bg-gray-200 text-gray-700 hover:bg-gray-300 px-4 py-2 rounded-lg shadow-sm"
             >
               <Avatar 
                 src="https://randomuser.me/api/portraits/women/44.jpg" 
@@ -293,7 +293,7 @@ const FreelancerNavbar = () => {
           <IconButton
             size="large"
             edge="start"
-            color="inherit"
+    className="bg-gray-200 text-gray-700 hover:bg-gray-300 px-4 py-2 rounded-lg shadow-sm"
             aria-label="menu"
             sx={{ display: { md: 'none' } }}
             onClick={handleDrawerToggle}

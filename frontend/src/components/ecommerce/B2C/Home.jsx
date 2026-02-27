@@ -56,12 +56,19 @@ const Ecommerce = () => {
                 >
                   Explore Collections
                 </button>
-                <button
+                {/* <button
                   onClick={() => navigate('/sawtar/ecommerce/consultation')}
                   className="border-2 border-[#D26C44] text-[#D26C44] hover:bg-[#D26C44] hover:text-white font-bold py-2 px-6 sm:py-3 sm:px-8 rounded-full transition duration-300 text-base sm:text-lg"
                 >
                   Book Consultation
-                </button>
+                </button> */}
+                <button
+                  onClick={() => navigate('/sawtar/ecommerce/seller')}
+                  className="border-2 border-[#D26C44] text-[#D26C44] hover:bg-[#D26C44] hover:text-white font-bold py-2 px-6 sm:py-3 sm:px-8 rounded-full transition duration-300 text-base sm:text-lg"
+                >
+Register as a vendor                </button>
+
+
               </motion.div>
             </div>
             <motion.div
